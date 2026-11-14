@@ -62,6 +62,27 @@ public:
         new_node->next = head;
         head = new_node;
     }
+
+    void insertatend(int val){
+
+        Node* new_node = new Node(val);
+
+        if(head==NULL){
+            head = new_node;
+            new_node->next = head; // circular linked list
+            return;
+        }
+
+        Node* tail = head;
+        while(tail->next!=head){
+            tail=tail->next;
+        }
+        //here tail will be pointing to the last node
+
+        tail->next = new_node;
+        new_node->next = head;
+    }
+
 };
 
 int main(){
@@ -71,8 +92,8 @@ int main(){
     cll.insertatStart(2);
     cll.insertatStart(1);
     cll.display();
-    cll.printcircular();
+    //cll.printcircular();
+    cll.insertatend(6);
     cll.display();
-    
     return 0;
 }
