@@ -83,6 +83,21 @@ public:
         new_node->next = head;
     }
 
+    void deleteatstart(){
+
+        if(head==NULL){
+            return;
+        }
+
+        Node* temp = head;
+        Node* tail = head;
+        while(tail->next!=head){
+            tail=tail->next;
+        }
+
+        head = head->next;
+        tail->next = head;
+    }
 };
 
 int main(){
@@ -95,5 +110,8 @@ int main(){
     //cll.printcircular();
     cll.insertatend(6);
     cll.display();
+    cll.deleteatstart();
+    cll.display();
+    
     return 0;
 }
