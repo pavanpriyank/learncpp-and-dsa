@@ -1,0 +1,78 @@
+#include <iostream>
+using namespace std;
+
+class Node{
+public:
+
+    int val;
+    Node *next;
+
+    Node(int data)
+    {
+        val = data;
+        next = NULL;
+    }
+};
+
+class circularll{
+public:
+
+    Node *head;
+
+    circularll(){
+        head = NULL;
+    }
+
+    void display(){
+
+        Node* temp = head;
+        do
+        {
+           cout<<temp->val<<"->";
+           temp=temp->next;
+        } while (temp!=head);
+        cout<<endl;
+
+    }
+
+    void printcircular(){
+        Node* temp=head;
+        for(int i=0; i<15;i++){
+            cout<<temp->val<<"->";
+            temp=temp->next;
+        }cout<<endl;
+    }
+
+    void insertatStart(int val){
+
+        Node *new_node = new Node(val);
+        if (head == NULL){
+            head = new_node;
+            new_node->next = head; // circular linked list
+            return;
+        }
+
+        Node* tail = head;
+        while(tail->next != head){
+            tail=tail->next;
+        }
+        //now tail is pointing to the last node
+
+        tail->next = new_node;
+        new_node->next = head;
+        head = new_node;
+    }
+};
+
+int main(){
+
+    circularll cll;
+    cll.insertatStart(3);
+    cll.insertatStart(2);
+    cll.insertatStart(1);
+    cll.display();
+    cll.printcircular();
+    cll.display();
+    
+    return 0;
+}
