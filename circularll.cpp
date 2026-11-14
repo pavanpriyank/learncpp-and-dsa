@@ -98,6 +98,23 @@ public:
         head = head->next;
         tail->next = head;
     }
+
+    void deleteatend(){
+
+        if(head==NULL){
+            return;
+        }
+
+        Node* tail = head;
+        while(tail->next->next!=head){
+            tail=tail->next;
+        }
+        // here tail is pointint in the  second last node
+
+        Node* temp = tail->next;  //to be deleted
+        tail->next =head;
+        free(temp);
+    }
 };
 
 int main(){
@@ -111,6 +128,8 @@ int main(){
     cll.insertatend(6);
     cll.display();
     cll.deleteatstart();
+    cll.display();
+    cll.deleteatend();
     cll.display();
     
     return 0;
