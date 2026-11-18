@@ -34,7 +34,9 @@ public:
             cout << "Underflow\n";
             return INT_MIN;
         }
+        int result = this->arr[this->top];
         this->top--;
+        return result;
     }
 
     int getTop()
@@ -44,6 +46,7 @@ public:
             cout << "UNderflow\n";
             return INT_MIN;
         }
+        return this->arr[this->top];
     }
 
     bool isEmpty()
@@ -66,7 +69,6 @@ int main()
 {
 
     Stack st(5);
-
     st.push(1);
     st.push(2);
     st.push(3);
@@ -78,7 +80,7 @@ int main()
 
     st.pop();
     st.pop();
-
     cout<<st.getTop()<<"\n";
+
     return 0;
 }
