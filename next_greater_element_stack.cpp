@@ -9,7 +9,7 @@ vector<int> nge(vector<int> &arr){
     stack<int> st;    //indexs
     st.push(0);
     for(int i= 1; i<n ; i++){
-        while(!st.empty() and arr[i] > arr[st.top()]){
+        while(!st.empty() and arr[i] > arr[st.top()]){       // only sign matter in this nge and nse , for nge use > and for nse use <
             output[st.top()] = arr[i];
             st.pop();
         }
